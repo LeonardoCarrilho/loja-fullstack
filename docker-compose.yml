@@ -1,0 +1,46 @@
+# Sobe a API com PostgreSQL sem instalar nem configurar banco:
+#   docker compose up            -> API em http://localhost:8800
+#   docker compose run --rm testes  -> todos os testes, inclusive os de Postgres real
+# O front-end roda à parte: cd web && npm install && npm run dev
+services:
+  banco:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: loja
+      POSTGRES_PASSWORD: loja
+      POSTGRES_DB: loja
+    ports: ["5432:5432"]
+    volumes:
+      - dados:/var/lib/postgresql/data
+      - ./docker/criar-banco-teste.sql:/docker-entrypoint-initdb.d/criar-banco-teste.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "loja"]
+      interval: 3s
+      retries: 20
+
+  api:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm start"
+    environment:
+      DATABASE_URL: postgres://loja:loja@banco:5432/loja
+      PORT: 8800
+    ports: ["8800:8800"]
+    volumes: ["./server:/app", "/app/node_modules"]
+    depends_on:
+      banco: { condition: service_healthy }
+
+  testes:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm test"
+    environment:
+      # Banco separado: os testes apagam as tabelas antes de começar.
+      TEST_DATABASE_URL: postgres://loja:loja@banco:5432/loja_teste
+    volumes: ["./server:/app", "/app/node_modules"]
+    depends_on:
+      banco: { condition: service_healthy }
+    profiles: [testes]
+
+volumes:
+  dados:

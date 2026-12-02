@@ -43,6 +43,7 @@ export default function App() {
           produtos={produtos}
           editando={editando}
           aoEditar={setEditando}
+          aoComprar={carregar}
           aoExcluir={(id) => {
             setProdutos((ps) => ps.filter((p) => p.id !== id));
             if (editando?.id === id) setEditando(null);

@@ -6,7 +6,20 @@ const reais = (v) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 
 const ESTOQUE_BAIXO = 3;
 
 // Mostra os produtos como etiquetas de preço numa vitrine.
-export default function Tabela({ produtos, editando, aoEditar, aoExcluir }) {
+export default function Tabela({ produtos, editando, aoEditar, aoExcluir, aoComprar }) {
+  // Compra 1 unidade. O servidor decide se ainda há estoque; em qualquer caso
+  // a lista é recarregada para mostrar o estoque real.
+  const comprar = async (p) => {
+    try {
+      const r = await api.comprar(p.id);
+      toast.success(`${r.mensagem} Total: R$ ${reais(r.total)}`);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      aoComprar();
+    }
+  };
+
   const excluir = async (p) => {
     if (!window.confirm(`Excluir "${p.nome}"?`)) return;
     try {
@@ -35,6 +48,9 @@ export default function Tabela({ produtos, editando, aoEditar, aoExcluir }) {
             <span>{p.fone}</span>
           </div>
           <div className="acoes">
+            <Acao type="button" aria-label={`Comprar ${p.nome}`} disabled={p.estoque < 1} onClick={() => comprar(p)}>
+              {p.estoque < 1 ? "Esgotado" : "Comprar"}
+            </Acao>
             <Acao type="button" aria-label={`Editar ${p.nome}`} onClick={() => aoEditar(p)}>Editar</Acao>
             <Acao type="button" $perigo aria-label={`Excluir ${p.nome}`} onClick={() => excluir(p)}>Excluir</Acao>
           </div>

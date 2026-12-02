@@ -120,7 +120,7 @@ export const Etiqueta = styled.li`
   .preco small { font-size: 1rem; vertical-align: .9em; margin-right: 3px; }
   .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .9rem; border-top: 2px dotted ${cor.suave}; padding-top: 8px; margin-top: 4px; color: ${cor.suave}; }
   .baixo { color: ${cor.alerta}; font-weight: 800; }
-  .acoes { display: flex; gap: 8px; margin-top: 6px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 `;
 
 export const Acao = styled.button`
@@ -130,6 +130,7 @@ export const Acao = styled.button`
   background: ${({ $perigo }) => ($perigo ? "transparent" : cor.tinta)};
   color: ${({ $perigo }) => ($perigo ? cor.tinta : cor.etiqueta)};
   &:hover { background: ${({ $perigo }) => ($perigo ? cor.alerta : cor.tinta)}; color: #fff; border-color: ${({ $perigo }) => ($perigo ? cor.alerta : cor.tinta)}; }
+  &:disabled { cursor: not-allowed; opacity: .45; background: transparent; color: ${cor.tinta}; }
 `;
 
 export const Vazio = styled.p`

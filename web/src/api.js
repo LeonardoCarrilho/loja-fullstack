@@ -16,4 +16,5 @@ export const api = {
   criar: (p) => pedir("POST", "/produtos", p),
   atualizar: (id, p) => pedir("PUT", `/produtos/${id}`, p),
   excluir: (id) => pedir("DELETE", `/produtos/${id}`),
+  comprar: (id, quantidade = 1) => pedir("POST", "/pedidos", { produto_id: id, quantidade }),
 };
