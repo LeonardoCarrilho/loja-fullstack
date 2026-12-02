@@ -1,5 +1,7 @@
 # 🛒 Loja Full Stack — Cadastro de Produtos
 
+[![Testes](https://github.com/LeonardoCarrilho/loja-fullstack/actions/workflows/ci.yml/badge.svg)](https://github.com/LeonardoCarrilho/loja-fullstack/actions/workflows/ci.yml)
+
 Aplicação **full stack** de cadastro de produtos: front-end em **React** e API REST em **Node.js + Express** com **PostgreSQL ou MySQL**.
 
 🔗 **Ao vivo:** https://loja-fullstack.vercel.app
@@ -29,6 +31,20 @@ cd server && npm install && npm start     # http://localhost:8800
 cd web && npm install && npm run dev   # http://localhost:5173
 ```
 Requer Node.js 22.5 ou mais recente.
+
+## Como testar
+```bash
+cd server && npm install && npm test
+```
+Os testes usam SQLite e um Postgres em memória (`pg-mem`), sem precisar de banco instalado. Rodam a cada push no GitHub Actions.
+
+## Variáveis de ambiente
+Veja `server/.env.example`: `DATABASE_URL` (Postgres) ou `DB_HOST`, `DB_USER`, `DB_PASSWORD` e `DB_NAME` (MySQL). Sem nenhuma, usa SQLite local.
+
+## Limitações conhecidas
+- O estoque é só um campo editável: ainda não há pedidos, então duas compras simultâneas do último item não são tratadas (próxima evolução planejada, com transação no banco).
+- A tabela é criada na subida da API, sem migrations versionadas.
+- Sem autenticação: qualquer pessoa na demo pode cadastrar, editar e excluir produtos.
 
 Projeto do módulo 37 do curso Full Stack Turbo (TipsCode).
 
